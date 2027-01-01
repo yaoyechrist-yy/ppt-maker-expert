@@ -90,7 +90,9 @@
             }
           }
         ]
-      }
+      },
+      "icon": "pro.mira/icon.png",
+      "cover": "pro.mira/cover.png"
     }
   },
   "repository": "https://github.com/yaoyechrist-yy/ppt-maker-expert"
