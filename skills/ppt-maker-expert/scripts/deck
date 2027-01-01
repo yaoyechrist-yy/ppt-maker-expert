@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PPT_RUNTIME="${PPT_RUNTIME:-$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies}"
+export PYTHONDONTWRITEBYTECODE=1
+export FONTCONFIG_FILE="$base/fonts.conf"
+case "${1:-}" in
+create)
+  shift
+  export NODE_PATH="$PPT_RUNTIME/node/node_modules"
+  exec "$PPT_RUNTIME/node/bin/node" "$base/create.cjs" "$@" ;;
+inspect|edit|check) exec "$PPT_RUNTIME/python/bin/python3" "$base/deck.py" "$@" ;;
+*) echo "用法：sh deck create 方案.json 新稿.pptx | inspect 原稿.pptx | edit 原稿.pptx 改动.json 新稿.pptx | check 稿件.pptx 新预览目录" >&2; exit 1 ;;
+esac
